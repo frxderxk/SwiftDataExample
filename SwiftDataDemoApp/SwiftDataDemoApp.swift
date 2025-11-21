@@ -1,5 +1,5 @@
 //
-//  SwiftDataDemoAppApp.swift
+//  SwiftDataDemoApp.swift
 //  SwiftDataDemoApp
 //
 //  Created by Fryderyk on 20.11.25.
@@ -9,10 +9,11 @@ import SwiftUI
 import SwiftData
 
 @main
-struct SwiftDataDemoAppApp: App {
+struct SwiftDataDemoApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Note.self,
+            Folder.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +26,7 @@ struct SwiftDataDemoAppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView()
         }
         .modelContainer(sharedModelContainer)
     }

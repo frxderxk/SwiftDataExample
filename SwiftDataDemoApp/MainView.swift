@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  MainView.swift
 //  SwiftDataDemoApp
 //
 //  Created by Fryderyk on 20.11.25.
@@ -8,10 +8,8 @@
 import SwiftUI
 import SwiftData
 
-struct ContentView: View {
+struct MainView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var notes: [Note]
-    @State private var isPresented: Bool = false
 
     
     @State private var name = ""
@@ -23,10 +21,22 @@ struct ContentView: View {
     }
 
     var body: some View {
+        
+        TabView {
+            Tab("Notizen", systemImage: "note") {
+                NoteListView()
+            }
+            Tab("Ordner", systemImage: "square.grid.2x2.fill") {
+                FolderView()
+            }
+        }
+        
+        /*
         NavigationStack {
             VStack {
                 NoteListView(notes: notes)
-                    .navigationTitle("Note App")
+                    .navigationTitle("Notizen App")
+                
             }
             .sheet(isPresented: $isPresented, content: {
                 AddNoteListItemScreen()
@@ -41,11 +51,13 @@ struct ContentView: View {
                 }
             }
         }
+         */
+        
     }
 }
 
 
 #Preview {
-    ContentView()
-        .modelContainer(for: Note.self, inMemory: true)
+    MainView()
+        .modelContainer(for: [Note.self, Folder.self], inMemory: true)
 }

@@ -8,15 +8,17 @@ import Foundation
 import SwiftData
 
 @Model
-final class Note: Identifiable {
+final class Note {
 
-    @Attribute(.unique) var id: String = UUID().uuidString
     var name: String
     var text: String
-
-    init(id: String = UUID().uuidString, name: String, text: String) {
-        self.id = id
+    var folder: Folder?
+    
+    init(name: String, text: String, folder: Folder? = nil) {
         self.name = name
         self.text = text
+        self.folder = folder
     }
+
+    
 }
